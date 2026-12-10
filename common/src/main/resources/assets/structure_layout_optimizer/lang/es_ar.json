@@ -1,0 +1,8 @@
+{
+  "config.structure_layout_optimizer.title": "Structure Layout Optimizer",
+  "config.structure_layout_optimizer.desc": "Un intento de optimizar la generación de Jigsaw",
+  "config.structure_layout_optimizer.link.bug_report": "Reportar un error",
+  "config.structure_layout_optimizer.link.license": "Licencia",
+  "config.structure_layout_optimizer.deduplicate_shuffled_template_pool_element_list": "Eliminar duplicados de la lista mezclada de elementos del pool de plantillas",
+  "config.structure_layout_optimizer.deduplicate_shuffled_template_pool_element_list.desc": "Determina si se debe usar una estrategia alternativa para que los diseños de estructuras se generen un poco más rápido que con la optimización predeterminada que este mod aplica a los pesos de los pools de plantillas. Esta estrategia modifica la lista de elementos que las estructuras obtienen del pool de plantillas para que no haya entradas duplicadas.\nEsto no rompe la generación de estructuras, pero hace que el diseño sea distinto del que se obtendría con esta opción desactivada (se pierde la paridad con Minecraft vanilla para una misma semilla). Esta mejora de rendimiento puede valer la pena en modpacks grandes, donde muchos mods de estructuras utilizan valores de peso muy altos en sus pools de plantillas.\n\nVentajas: mejora un poco el rendimiento de las estructuras que utilizan pools de plantillas con pesos altos.\nDesventajas: se pierde la paridad con Minecraft vanilla en cuanto al diseño de las estructuras para una misma semilla. (El diseño de la estructura no se rompe; solo cambia)"
+}
