@@ -1,0 +1,8 @@
+{
+  "config.structure_layout_optimizer.title": "结构布局优化器",
+  "config.structure_layout_optimizer.desc": "尝试优化拼图（Jigsaw）结构生成",
+  "config.structure_layout_optimizer.link.bug_report": "报告 Bug",
+  "config.structure_layout_optimizer.link.license": "许可证",
+  "config.structure_layout_optimizer.deduplicate_shuffled_template_pool_element_list": "对洗牌后的模板池元素列表去重",
+  "config.structure_layout_optimizer.deduplicate_shuffled_template_pool_element_list.desc": "是否使用一种替代策略，让结构布局的生成速度比本模组针对模板池权重提供的默认优化还要略快一些。该替代策略会修改结构从模板池中收集的部件列表，使其不再包含重复条目。\n这不会破坏结构生成，但会使结构布局与关闭此配置时不同（会破坏与原版种子的布局一致性）。在大型整合包中，许多结构模组在模板池中使用了非常高的权重值时，为了这点速度提升可能值得付出这个代价。\n\n优点：从高权重模板池结构中获得更多性能提升。\n缺点：失去与原版种子在结构布局上的一致性。（结构布局并未损坏，只是会有所不同）"
+}
