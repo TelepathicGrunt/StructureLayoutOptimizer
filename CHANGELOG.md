@@ -1,2 +1,3 @@
-## v1.1.5
-Fixed memory leak with finalize processor checking logic
+## v1.1.7
+Fixed the faster jigsaw shuffling sort to match vanilla behavior's end result properly.
+Trial Chambers layout should match vanilla layout again now.

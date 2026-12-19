@@ -25,15 +25,13 @@ public final class GeneralUtils {
     public static void shuffleAndPrioritize(List<StructureTemplate.JigsawBlockInfo> list, RandomSource random) {
         Int2ObjectArrayMap<List<StructureTemplate.JigsawBlockInfo>> buckets = new Int2ObjectArrayMap<>();
 
+        // Must do shuffle of entire list first or else we won't match the vanilla end result. :pain:
+        Util.shuffle(list, random);
+
         // Add entries to the bucket
         for (StructureTemplate.JigsawBlockInfo structureBlockInfo : list) {
             int key = structureBlockInfo.selectionPriority();
             buckets.computeIfAbsent(key, _ -> new ArrayList<>()).add(structureBlockInfo);
-        }
-
-        // Shuffle the entries in the bucket
-        for (List<StructureTemplate.JigsawBlockInfo> bucketList : buckets.values()) {
-            Util.shuffle(bucketList, random);
         }
 
         if (buckets.size() == 1) {
@@ -42,6 +40,9 @@ public final class GeneralUtils {
         }
         else if (buckets.size() > 1) {
             // Priorities found. Concat them into a single new master list in reverse order to match vanilla behavior
+            // This is where our optimization shines. Instead of a giant sort of the entire list of all jigsaws,
+            // we do a sort per priority instead which is faster. Makes structures with lots of priorities end up
+            // scaling better when getShuffledJigsawBlocks is called.
             list.clear();
 
             IntArrayList keys = new IntArrayList(buckets.keySet());
